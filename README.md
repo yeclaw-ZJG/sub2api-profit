@@ -2,23 +2,23 @@
 
 # Sub2API 财务利润分析系统
 
-**v0.2.32**　[下载独立 ZIP](https://github.com/yeclaw-ZJG/sub2api-profit/releases/download/v0.2.32/sub2api-profit-v0.2.32.zip) · [SHA-256](https://github.com/yeclaw-ZJG/sub2api-profit/releases/download/v0.2.32/sub2api-profit-v0.2.32.zip.sha256) · [发布记录](https://github.com/yeclaw-ZJG/sub2api-profit/releases/tag/v0.2.32)
+**v0.2.33**　[下载独立 ZIP](https://github.com/yeclaw-ZJG/sub2api-profit/releases/download/v0.2.33/sub2api-profit-v0.2.33.zip) · [SHA-256](https://github.com/yeclaw-ZJG/sub2api-profit/releases/download/v0.2.33/sub2api-profit-v0.2.33.zip.sha256) · [发布记录](https://github.com/yeclaw-ZJG/sub2api-profit/releases/tag/v0.2.33)
 
 下载 ZIP 和同名校验文件，在两份文件所在的目录执行以下命令。后面的示例均从解压后的项目目录运行。
 
 ```sh
 set -eu
-sha256sum -c sub2api-profit-v0.2.32.zip.sha256
-unzip sub2api-profit-v0.2.32.zip
-cd sub2api-profit-v0.2.32
+sha256sum -c sub2api-profit-v0.2.33.zip.sha256
+unzip sub2api-profit-v0.2.33.zip
+cd sub2api-profit-v0.2.33
 sha256sum -c SHA256SUMS
 ```
 
-新增只读列权限预检。报表沿用每笔用量落账时的金额和倍率，8K 图片价格变化不会改写历史利润。沿用原只读角色和赠金参数，升级后先比对同一已结束时间窗。
+报表直接使用每笔请求落账时的金额与倍率。若联网搜索费已计入账单，报表不会再加一次。保留原只读角色和赠金参数，升级后可选一个已结束的时间窗比对。
 
 从 Sub2API 的调用账本生成全站和分组毛利报表，回答三个问题。哪些分组盈利？赠金消耗了多少？管理和订阅调用产生了多少成本？
 
-按日、周、月或自定义区间统计。离线 HTML 适合浏览，CSV 方便在表格里核对，JSON 保留精确十进制金额。只需读取三张表，不改主程序，无需其他扩展。已在 **Sub2API v0.2.32 和 PostgreSQL 17** 验证。
+按日、周、月或自定义区间统计。离线 HTML 适合浏览，CSV 方便在表格里核对，JSON 保留精确十进制金额。只需读取三张表，不改主程序，无需其他扩展。已在 **Sub2API v0.2.33 和 PostgreSQL 17** 验证。
 
 ## 一分钟试用
 
@@ -102,5 +102,5 @@ python profit.py --database --start 2026-02-01T00:00:00Z --end 2026-03-01T00:00:
 ## 局限与验证
 
 - 本报表衡量调用账面毛利。订阅销售、充值到账、退款单、折扣充值差额、支付手续费和服务器等账外收支需另行核对。归属角色取自当前用户表。历史清理、角色调整或延迟入账可能影响重算结果。
-- 集成验证使用官方 307 份数据库迁移、受限只读角色和 909 条合成流水。日、周、月各两轮与原核算查询比对，覆盖时间边界、同一时刻跨组分摊、负数、零倍率及缺失倍率。另有 8 项权限和结构检查与 15 项离线单测，覆盖精度、时区、错误处理、导出和对账。Windows 等缺少系统时区库的环境可通过 requirements.txt 安装 tzdata。
+- 集成验证使用官方 308 份数据库迁移、受限只读角色和 909 条合成流水。日、周、月各两轮与原核算查询比对，覆盖时间边界、同一时刻跨组分摊、负数、零倍率及缺失倍率。另有 8 项权限和结构检查与 15 项离线单测，覆盖精度、时区、错误处理、导出和对账。Windows 等缺少系统时区库的环境可通过 requirements.txt 安装 tzdata。
 - 停用时停止调用脚本即可。工具不创建表、视图、触发器或后台任务。SQL 见 [profit.sql](profit.sql)，由脚本绑定参数。许可见 [NOTICE.md](NOTICE.md)。
